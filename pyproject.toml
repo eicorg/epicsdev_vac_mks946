@@ -1,7 +1,7 @@
 [project]
-name = "epicsdev-server"
+name = "epicsdev_vac_mks946"
 version = "0.0.1"
-description = "Template for EPICS PVAccess servers built with epicsdev"
+description = "EPICS PVAccess server for MKS 946 vacuum gauge controllers"
 readme = "README.md"
 license = "BSD-3-Clause"
 authors = [
@@ -11,23 +11,23 @@ requires-python = ">=3.11"
 
 dependencies = [
     "epicsdev>=3.3.6",
+    "pyvisa>=1.14",
+    "pyvisa-py>=0.7",
 ]
 
 [project.optional-dependencies]
-opi = [
-    "phoebusgen",
-]
+opi = ["phoebusgen"]
+
+[project.scripts]
+epicsdev-vac-mks946 = "epicsdev_vac_mks946.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/eicorg/epicsdev-server"
-Repository = "https://github.com/eicorg/epicsdev-server"
+Homepage = "https://github.com/eicorg/epicsdev_vac_mks946"
+Repository = "https://github.com/eicorg/epicsdev_vac_mks946"
 
 [build-system]
-requires = ["uv_build>=0.13.1,<0.14.0"]
-build-backend = "uv_build"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
-[tool.uv]
-package = false
-
-[tool.uv.build-backend]
-module-root = ""
+[tool.hatch.build.targets.wheel]
+packages = ["epicsdev_vac_mks946"]
